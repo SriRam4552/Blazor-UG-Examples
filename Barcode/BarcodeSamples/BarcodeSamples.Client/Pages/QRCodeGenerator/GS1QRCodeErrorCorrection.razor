@@ -1,0 +1,12 @@
+@page "/GS1QRCodeErrorCorrection"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<QRCodeRoute></QRCodeRoute>
+
+<!-- GS1 QR Code with high error correction -->
+<SfQRCodeGenerator Width="250px" Height="250px" 
+                   Value="(01)09506000134352(17)271231(10)ABC123" 
+                   EnableGS1="true"
+                   ErrorCorrectionLevel="ErrorCorrectionLevel.High">
+    <QRCodeGeneratorDisplayText Text="Product Code" Visibility="true" Alignment="Alignment.Center" />
+</SfQRCodeGenerator>

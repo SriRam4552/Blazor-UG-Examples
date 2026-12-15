@@ -1,0 +1,20 @@
+@page "/AztecExport"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<AztecRoute></AztecRoute>
+
+<input type="button" value="Export JPG" @onclick="@OnExport" />
+
+<SfAztecGenerator Width="200px" Height="200px" Value="SYNCFUSION123" @ref="@AztecBarcode">
+    <AztecGeneratorDisplayText Text="Ticket ID: 000123"></AztecGeneratorDisplayText>
+</SfAztecGenerator>
+
+@code
+{
+    private SfAztecGenerator AztecBarcode;
+
+    private void OnExport()
+    {
+        AztecBarcode.Export("AztecCode", BarcodeExportType.JPG);
+    }
+}

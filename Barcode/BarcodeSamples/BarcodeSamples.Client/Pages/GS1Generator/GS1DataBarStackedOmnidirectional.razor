@@ -1,0 +1,9 @@
+@page "/GS1DataBarStackedOmnidirectional"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<GS1Route></GS1Route>
+
+<!-- Two-row omnidirectional DataBar with stacked segments -->
+<SfBarcodeGenerator Width="350px" Height="200px" Type="@BarcodeType.GS1DataBarStackedOmnidirectional" Value="12345678901231">
+    <BarcodeGeneratorDisplayText Text="Compact Retail Item"/>
+</SfBarcodeGenerator>

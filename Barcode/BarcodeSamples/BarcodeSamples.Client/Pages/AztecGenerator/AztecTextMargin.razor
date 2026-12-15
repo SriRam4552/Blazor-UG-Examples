@@ -1,0 +1,10 @@
+@page "/AztecTextMargin"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<AztecRoute></AztecRoute>
+
+<SfAztecGenerator Width="250px" Height="250px" Value="BP-2026-000123">
+    <AztecGeneratorDisplayText Text="Ticket ID: 000123">
+        <AztecTextMargin Left="5" Top="10" Right="5" Bottom="10"></AztecTextMargin>
+    </AztecGeneratorDisplayText>
+</SfAztecGenerator>

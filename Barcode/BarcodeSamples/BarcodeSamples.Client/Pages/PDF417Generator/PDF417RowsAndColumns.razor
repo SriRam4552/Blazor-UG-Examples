@@ -1,0 +1,11 @@
+@page "/PDF417RowsAndColumns"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<PDF417Route></PDF417Route>
+
+<SfPdf417Generator Width="400px"
+                   Height="250px"
+                   Columns="5"
+                   Value="ITEM-ID:AX7823|BATCH:1058|LOCATION:WH01">
+    <Pdf417DisplayText Visibility="true" Text="Inventory Record"></Pdf417DisplayText>
+</SfPdf417Generator>

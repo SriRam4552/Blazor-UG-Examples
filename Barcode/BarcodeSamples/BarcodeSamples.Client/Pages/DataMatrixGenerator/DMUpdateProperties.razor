@@ -1,0 +1,64 @@
+@page "/DMUpdateProperties"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+@using Syncfusion.Blazor.Inputs
+@using Syncfusion.Blazor.DropDowns
+<DataMatrixRoute></DataMatrixRoute>
+
+<div style="margin: 20px;">
+    <div style="margin-bottom: 10px;">
+        <label>Data Matrix Value: </label>
+        <SfTextBox @bind-Value="@DataMatrixValue" Placeholder="Enter data"></SfTextBox>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Foreground Color: </label>
+        <input type="color" @bind="@ForeColor" />
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Background Color: </label>
+        <input type="color" @bind="@BackgroundColor" />
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Encoding Mode: </label>
+        <SfDropDownList TValue="DataMatrixEncoding" TItem="DataMatrixEncoding" DataSource="@EncodingModes" @bind-Value="@EncodingMode">
+            <DropDownListFieldSettings Text="ToString" Value="ToString"></DropDownListFieldSettings>
+        </SfDropDownList>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Size (px): </label>
+        <SfSlider @bind-Value="@DataMatrixSize" Min="100" Max="300" Step="10"></SfSlider>
+        <span>@DataMatrixSize px</span>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Display Text: </label>
+        <SfTextBox @bind-Value="@DisplayTextValue" Placeholder="Enter display text"></SfTextBox>
+    </div>
+</div>
+
+<!-- Data Matrix that updates in real-time as properties change -->
+<div style="margin-top: 30px; padding: 20px; border: 1px solid #ccc;">
+    <SfDataMatrixGenerator Width="@($"{DataMatrixSize}px")" 
+                           Height="@($"{DataMatrixSize}px")" 
+                           Value="@DataMatrixValue"
+                           ForeColor="@ForeColor"
+                           BackgroundColor="@BackgroundColor"
+                           Encoding="@EncodingMode">
+        <DataMatrixGeneratorDisplayText Text="@DisplayTextValue" Visibility="@(!string.IsNullOrEmpty(DisplayTextValue))"></DataMatrixGeneratorDisplayText>
+    </SfDataMatrixGenerator>
+</div>
+
+@code
+{
+    private string DataMatrixValue = "31117013206375";
+    private string ForeColor = "black";
+    private string BackgroundColor = "white";
+    private int DataMatrixSize = 200;
+    private string DisplayTextValue = "Inventory Code";
+    private DataMatrixEncoding EncodingMode = DataMatrixEncoding.Auto;
+    private List<DataMatrixEncoding> EncodingModes = new() { DataMatrixEncoding.Auto, DataMatrixEncoding.ASCII, DataMatrixEncoding.ASCIINumeric, DataMatrixEncoding.Base256 };
+}

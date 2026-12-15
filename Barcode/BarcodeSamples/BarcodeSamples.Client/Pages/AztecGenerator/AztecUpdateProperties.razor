@@ -1,0 +1,85 @@
+@page "/AztecUpdateProperties"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+@using Syncfusion.Blazor.Inputs
+@using Syncfusion.Blazor.DropDowns
+<AztecRoute></AztecRoute>
+
+<div style="margin: 20px;">
+    <div style="margin-bottom: 10px;">
+        <label>Aztec Value: </label>
+        <SfTextBox @bind-Value="@AztecValue" Placeholder="Enter data or ticket value"></SfTextBox>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Foreground Color: </label>
+        <input type="color" @bind="@ForeColor" />
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Background Color: </label>
+        <input type="color" @bind="@BackgroundColor" />
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Barcode Size: </label>
+        <SfSlider @bind-Value="@BarcodeSize" Min="150" Max="400" Step="10"></SfSlider>
+        <span>@BarcodeSize px</span>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Symbol Form: </label>
+        <SfDropDownList TValue="AztecSymbolForm" TItem="AztecSymbolForm" DataSource="@SymbolForms" @bind-Value="@SelectedSymbolForm">
+            <DropDownListFieldSettings Text="ToString" Value="ToString"></DropDownListFieldSettings>
+        </SfDropDownList>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Layers (0 = Auto): </label>
+        <SfNumericTextBox @bind-Value="@Layers" Min="0" Max="32" Step="1"></SfNumericTextBox>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Error Correction Percentage (5-95%): </label>
+        <SfNumericTextBox @bind-Value="@ErrorCorrectionPercentage" Min="5" Max="95" Step="5"></SfNumericTextBox>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>XDimension: </label>
+        <SfNumericTextBox @bind-Value="@XDimension" Min="0" Max="10" Step="1"></SfNumericTextBox>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Display Text: </label>
+        <SfTextBox @bind-Value="@DisplayTextValue" Placeholder="Enter display text"></SfTextBox>
+    </div>
+</div>
+
+<!-- Aztec Barcode that updates in real-time as properties change -->
+<div style="margin-top: 30px; padding: 20px; border: 1px solid #ccc; text-align: center;">
+    <SfAztecGenerator Width="@($"{BarcodeSize}px")" 
+                      Height="@($"{BarcodeSize}px")" 
+                      Value="@AztecValue"
+                      ForeColor="@ForeColor"
+                      BackgroundColor="@BackgroundColor"
+                      SymbolForm="@SelectedSymbolForm"
+                      Layers="@Layers"
+                      ErrorCorrectionPercentage="@ErrorCorrectionPercentage"
+                      XDimension="@XDimension">
+        <AztecGeneratorDisplayText Text="@DisplayTextValue" Visibility="@(!string.IsNullOrEmpty(DisplayTextValue))"></AztecGeneratorDisplayText>
+    </SfAztecGenerator>
+</div>
+
+@code
+{
+    private string AztecValue = "AZTEC-TICKET-2026-000123";
+    private string ForeColor = "black";
+    private string BackgroundColor = "white";
+    private int BarcodeSize = 250;
+    private AztecSymbolForm SelectedSymbolForm = AztecSymbolForm.Auto;
+    private List<AztecSymbolForm> SymbolForms = new() { AztecSymbolForm.Auto, AztecSymbolForm.Compact, AztecSymbolForm.FullRange };
+    private int Layers = 0;
+    private int ErrorCorrectionPercentage = 23;
+    private double XDimension = 0;
+    private string DisplayTextValue = "Boarding Pass Ticket";
+}

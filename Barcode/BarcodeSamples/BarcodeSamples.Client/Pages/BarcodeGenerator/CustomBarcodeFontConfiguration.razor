@@ -1,0 +1,8 @@
+@page "/CustomBarcodeFontConfiguration"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<BarcodeRoute></BarcodeRoute>
+
+<SfBarcodeGenerator Width="300px" Height="200px" Type="@BarcodeType.Code128" Value="SYNCFUSION">
+     <BarcodeGeneratorDisplayText Text="Product Code" Font="Arial"></BarcodeGeneratorDisplayText>
+</SfBarcodeGenerator>

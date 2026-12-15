@@ -1,0 +1,9 @@
+@page "/GS1DataBarExpandedStacked"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<GS1Route></GS1Route>
+
+<!-- Multi-row Expanded DataBar with AI data stacked -->
+<SfBarcodeGenerator Width="400px" Height="300px" Type="@BarcodeType.GS1DataBarExpandedStacked" Value="(01)09506000134352(17)271231(10)LOT12345">
+    <BarcodeGeneratorDisplayText Text="Supply Chain Tracking" />
+</SfBarcodeGenerator>

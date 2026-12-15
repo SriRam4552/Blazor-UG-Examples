@@ -1,0 +1,10 @@
+@page "/CustomBarcodeTextMargin"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<BarcodeRoute></BarcodeRoute>
+
+<SfBarcodeGenerator Width="300px" Height="200px" Type="@BarcodeType.Code128" Value="SYNCFUSION">
+     <BarcodeGeneratorDisplayText Text="Product Code">
+          <BarcodeTextMargin Left="0" Top="10" Right="0" Bottom="10"></BarcodeTextMargin>
+     </BarcodeGeneratorDisplayText>
+</SfBarcodeGenerator>

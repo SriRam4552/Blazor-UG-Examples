@@ -1,0 +1,8 @@
+@page "/GS1Code128Barcode"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<GS1Route></GS1Route>
+
+<SfBarcodeGenerator Width="300px" Height="200px" Type="@BarcodeType.GS1Code128" Value="(01)09506000134352(17)261231(10)ABC123">
+    <BarcodeGeneratorDisplayText Text="Product Serialization" />
+</SfBarcodeGenerator>

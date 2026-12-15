@@ -1,0 +1,13 @@
+@page "/QRVersionErrorCorrection"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<QRCodeRoute></QRCodeRoute>
+
+<!-- Automatic version selection -->
+<SfQRCodeGenerator Width="200px" Height="150px" Value="Syncfusion"></SfQRCodeGenerator>
+
+<!-- Specific version with high error correction -->
+<SfQRCodeGenerator Width="250px" Height="250px" 
+                   Version="QRCodeVersion.Version10" 
+                   ErrorCorrectionLevel="ErrorCorrectionLevel.High" 
+                   Value="This QR code can recover from significant damage"></SfQRCodeGenerator>

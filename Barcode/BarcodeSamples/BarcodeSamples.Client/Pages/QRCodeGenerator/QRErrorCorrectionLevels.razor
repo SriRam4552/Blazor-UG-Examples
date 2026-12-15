@@ -1,0 +1,10 @@
+@page "/QRErrorCorrectionLevels"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<QRCodeRoute></QRCodeRoute>
+
+<!-- Low error correction (default) - compact but less robust -->
+<SfQRCodeGenerator Width="150px" Height="150px" ErrorCorrectionLevel="ErrorCorrectionLevel.Low" Value="https://www.syncfusion.com"></SfQRCodeGenerator>
+
+<!-- High error correction - larger but very robust -->
+<SfQRCodeGenerator Width="200px" Height="200px" ErrorCorrectionLevel="ErrorCorrectionLevel.High" Value="https://www.syncfusion.com"></SfQRCodeGenerator>

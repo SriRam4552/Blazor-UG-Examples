@@ -1,0 +1,17 @@
+@page "/DMCommonValidationErrors"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<DataMatrixRoute></DataMatrixRoute>
+
+<SfDataMatrixGenerator Width="200px" Height="150px" Value="SYNCFUSION" EnableGS1="true" OnValidationFailed="@OnValidationFailed"></SfDataMatrixGenerator>
+
+@code
+{
+    public void OnValidationFailed(ValidationFailedEventArgs args)
+    {
+        Console.WriteLine($"Data Matrix validation error: {args.Message}");
+        // Example errors:
+        // - "The data is too long for the specified Data Matrix symbol size."
+        // - "Data Matrix accepts valid ASCII characters."
+    }
+}

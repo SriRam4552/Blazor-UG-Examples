@@ -1,0 +1,13 @@
+@page "/AztecLayerConfiguration"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<AztecRoute></AztecRoute>
+
+<!-- Automatic layer selection -->
+<SfAztecGenerator Width="200px" Height="200px" Value="AZTEC-DATA" Layers="0"></SfAztecGenerator>
+
+<!-- Compact Aztec with 2 layers -->
+<SfAztecGenerator Width="200px" Height="200px" Value="AZTEC-DATA" SymbolForm="AztecSymbolForm.Compact" Layers="2"></SfAztecGenerator>
+
+<!-- Full-range Aztec with 8 layers -->
+<SfAztecGenerator Width="250px" Height="250px" Value="AZTEC-FULLRANGE-DATA" SymbolForm="AztecSymbolForm.FullRange" Layers="8"></SfAztecGenerator>

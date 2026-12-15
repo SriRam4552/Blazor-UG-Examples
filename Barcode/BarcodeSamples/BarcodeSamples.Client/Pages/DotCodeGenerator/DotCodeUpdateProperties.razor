@@ -1,0 +1,60 @@
+@page "/DotCodeUpdateProperties"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+@using Syncfusion.Blazor.Inputs
+<DotCodeRoute></DotCodeRoute>
+
+<div style="margin: 20px;">
+    <div style="margin-bottom: 10px;">
+        <label>DotCode Value: </label>
+        <SfTextBox @bind-Value="@DotCodeValue" Placeholder="Enter data"></SfTextBox>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Foreground Color: </label>
+        <input type="color" @bind="@ForeColor" />
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Background Color: </label>
+        <input type="color" @bind="@BackgroundColor" />
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Width (px): </label>
+        <SfSlider @bind-Value="@DotCodeWidth" Min="100" Max="400" Step="10"></SfSlider>
+        <span>@DotCodeWidth px</span>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Height (px): </label>
+        <SfSlider @bind-Value="@DotCodeHeight" Min="100" Max="300" Step="10"></SfSlider>
+        <span>@DotCodeHeight px</span>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Display Text: </label>
+        <SfTextBox @bind-Value="@DisplayTextValue" Placeholder="Enter display text"></SfTextBox>
+    </div>
+</div>
+
+<!-- DotCode that updates in real-time as properties change -->
+<div style="margin-top: 30px; padding: 20px; border: 1px solid #ccc;">
+    <SfDotCodeGenerator Width="@($"{DotCodeWidth}px")" 
+                        Height="@($"{DotCodeHeight}px")" 
+                        Value="@DotCodeValue"
+                        ForeColor="@ForeColor"
+                        BackgroundColor="@BackgroundColor">
+        <DotCodeDisplayText Text="@DisplayTextValue" Visibility="@(!string.IsNullOrEmpty(DisplayTextValue))"></DotCodeDisplayText>
+    </SfDotCodeGenerator>
+</div>
+
+@code
+{
+    private string DotCodeValue = "SYNCFUSION";
+    private string ForeColor = "black";
+    private string BackgroundColor = "white";
+    private int DotCodeWidth = 250;
+    private int DotCodeHeight = 200;
+    private string DisplayTextValue = "High-Density Code";
+}

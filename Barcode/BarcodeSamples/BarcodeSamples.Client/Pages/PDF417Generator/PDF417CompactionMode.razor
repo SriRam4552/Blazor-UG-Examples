@@ -1,0 +1,11 @@
+@page "/PDF417CompactionMode"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<PDF417Route></PDF417Route>
+
+<SfPdf417Generator Width="400px"
+                   Height="200px"
+                   CompactionMode="Pdf417CompactionMode.Numeric"
+                   Value="12345678901234567890">
+    <Pdf417DisplayText Visibility="true" Text="Tracking Number"></Pdf417DisplayText>
+</SfPdf417Generator>

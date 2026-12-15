@@ -1,0 +1,18 @@
+@page "/AztecTriggerScenarios"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<AztecRoute></AztecRoute>
+
+<SfAztecGenerator Width="200px" 
+                  Height="200px" 
+                  Value="AZTEC-DATA" 
+                  OnValidationFailed="@OnValidationFailed">
+</SfAztecGenerator>
+
+@code
+{
+    public void OnValidationFailed(ValidationFailedEventArgs args)
+    {
+        Console.WriteLine($"Aztec validation failed: {args.Message}");
+    }
+}

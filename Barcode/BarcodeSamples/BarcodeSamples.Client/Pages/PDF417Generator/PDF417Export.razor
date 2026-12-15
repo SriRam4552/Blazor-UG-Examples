@@ -1,0 +1,17 @@
+@page "/PDF417Export"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<PDF417Route></PDF417Route>
+
+<SfPdf417Generator @ref="Pdf417" Width="400px" Height="200px" Value="SYNCFUSION"></SfPdf417Generator>
+<button @onclick="ExportImage">Export</button>
+
+@code
+{
+    SfPdf417Generator Pdf417;
+
+    private async Task ExportImage()
+    {
+        await Pdf417.Export("PDF417", BarcodeExportType.PNG);
+    }
+}

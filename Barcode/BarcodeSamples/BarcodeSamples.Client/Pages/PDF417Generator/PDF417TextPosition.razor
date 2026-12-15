@@ -1,0 +1,8 @@
+@page "/PDF417TextPosition"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+<PDF417Route></PDF417Route>
+
+<SfPdf417Generator Width="400px" Height="220px" Value="SYNCFUSION">
+    <Pdf417DisplayText Visibility="true" Text="Shipping Label" Position="TextPosition.Top"></Pdf417DisplayText>
+</SfPdf417Generator>
