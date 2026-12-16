@@ -3,13 +3,11 @@
 @using Syncfusion.Blazor.BarcodeGenerator
 @using Syncfusion.Blazor.Inputs
 @using Syncfusion.Blazor.DropDowns
-<GS1Route></GS1Route>
 
 <div style="margin: 20px;">
     <div style="margin-bottom: 10px;">
         <label>Barcode Type: </label>
         <SfDropDownList TValue="BarcodeType" TItem="BarcodeType" DataSource="@GS1BarcodeTypes" @bind-Value="@SelectedBarcodeType">
-            <DropDownListFieldSettings Text="ToString" Value="ToString"></DropDownListFieldSettings>
         </SfDropDownList>
     </div>
     

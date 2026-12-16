@@ -1,7 +1,6 @@
 @page "/PDF417ValidationErrors"
 
 @using Syncfusion.Blazor.BarcodeGenerator
-<PDF417Route></PDF417Route>
 
 <SfPdf417Generator Width="300px" Height="150px" Type="Pdf417Type.Micro" CompactionMode="Pdf417CompactionMode.Numeric"
                    Value="ABC123" OnValidationFailed="@OnValidationFailed"></SfPdf417Generator>

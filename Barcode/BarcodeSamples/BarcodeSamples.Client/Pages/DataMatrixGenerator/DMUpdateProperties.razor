@@ -3,7 +3,6 @@
 @using Syncfusion.Blazor.BarcodeGenerator
 @using Syncfusion.Blazor.Inputs
 @using Syncfusion.Blazor.DropDowns
-<DataMatrixRoute></DataMatrixRoute>
 
 <div style="margin: 20px;">
     <div style="margin-bottom: 10px;">
@@ -24,7 +23,6 @@
     <div style="margin-bottom: 10px;">
         <label>Encoding Mode: </label>
         <SfDropDownList TValue="DataMatrixEncoding" TItem="DataMatrixEncoding" DataSource="@EncodingModes" @bind-Value="@EncodingMode">
-            <DropDownListFieldSettings Text="ToString" Value="ToString"></DropDownListFieldSettings>
         </SfDropDownList>
     </div>
     

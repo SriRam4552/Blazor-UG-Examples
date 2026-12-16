@@ -3,7 +3,6 @@
 @using Syncfusion.Blazor.BarcodeGenerator
 @using Syncfusion.Blazor.Inputs
 @using Syncfusion.Blazor.DropDowns
-<QRCodeRoute></QRCodeRoute>
 
 <div style="margin: 20px;">
     <div style="margin-bottom: 10px;">
@@ -30,7 +29,6 @@
     <div style="margin-bottom: 10px;">
         <label>Error Correction Level: </label>
         <SfDropDownList TValue="ErrorCorrectionLevel" TItem="ErrorCorrectionLevel" DataSource="@ErrorCorrectionLevels" @bind-Value="@ErrorLevel">
-            <DropDownListFieldSettings Text="ToString" Value="ToString"></DropDownListFieldSettings>
         </SfDropDownList>
     </div>
     

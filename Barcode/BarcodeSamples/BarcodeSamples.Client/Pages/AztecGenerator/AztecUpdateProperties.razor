@@ -3,7 +3,6 @@
 @using Syncfusion.Blazor.BarcodeGenerator
 @using Syncfusion.Blazor.Inputs
 @using Syncfusion.Blazor.DropDowns
-<AztecRoute></AztecRoute>
 
 <div style="margin: 20px;">
     <div style="margin-bottom: 10px;">
@@ -30,7 +29,6 @@
     <div style="margin-bottom: 10px;">
         <label>Symbol Form: </label>
         <SfDropDownList TValue="AztecSymbolForm" TItem="AztecSymbolForm" DataSource="@SymbolForms" @bind-Value="@SelectedSymbolForm">
-            <DropDownListFieldSettings Text="ToString" Value="ToString"></DropDownListFieldSettings>
         </SfDropDownList>
     </div>
 
