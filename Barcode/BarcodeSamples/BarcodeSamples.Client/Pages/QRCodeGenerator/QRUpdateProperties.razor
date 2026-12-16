@@ -1,0 +1,62 @@
+@page "/QRUpdateProperties"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+@using Syncfusion.Blazor.Inputs
+@using Syncfusion.Blazor.DropDowns
+
+<div style="margin: 20px;">
+    <div style="margin-bottom: 10px;">
+        <label>QR Code Value (URL): </label>
+        <SfTextBox @bind-Value="@QRValue" Placeholder="Enter URL or text"></SfTextBox>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Foreground Color: </label>
+        <input type="color" @bind="@ForeColor" />
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Background Color: </label>
+        <input type="color" @bind="@BackgroundColor" />
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>QR Code Size: </label>
+        <SfSlider @bind-Value="@QRSize" Min="150" Max="400" Step="10"></SfSlider>
+        <span>@QRSize px</span>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Error Correction Level: </label>
+        <SfDropDownList TValue="ErrorCorrectionLevel" TItem="ErrorCorrectionLevel" DataSource="@ErrorCorrectionLevels" @bind-Value="@ErrorLevel">
+        </SfDropDownList>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Display Text: </label>
+        <SfTextBox @bind-Value="@DisplayTextValue" Placeholder="Enter display text"></SfTextBox>
+    </div>
+</div>
+
+<!-- QR Code that updates in real-time as properties change -->
+<div style="margin-top: 30px; padding: 20px; border: 1px solid #ccc; text-align: center;">
+    <SfQRCodeGenerator Width="@($"{QRSize}px")" 
+                       Height="@($"{QRSize}px")" 
+                       Value="@QRValue"
+                       ForeColor="@ForeColor"
+                       BackgroundColor="@BackgroundColor"
+                       ErrorCorrectionLevel="@ErrorLevel">
+        <QRCodeGeneratorDisplayText Text="@DisplayTextValue" Visibility="@(!string.IsNullOrEmpty(DisplayTextValue))"></QRCodeGeneratorDisplayText>
+    </SfQRCodeGenerator>
+</div>
+
+@code
+{
+    private string QRValue = "https://www.syncfusion.com";
+    private string ForeColor = "black";
+    private string BackgroundColor = "white";
+    private int QRSize = 250;
+    private string DisplayTextValue = "Syncfusion QR Code";
+    private ErrorCorrectionLevel ErrorLevel = ErrorCorrectionLevel.Medium;
+    private List<ErrorCorrectionLevel> ErrorCorrectionLevels = new() { ErrorCorrectionLevel.Low, ErrorCorrectionLevel.Medium, ErrorCorrectionLevel.Quartile, ErrorCorrectionLevel.High };
+}

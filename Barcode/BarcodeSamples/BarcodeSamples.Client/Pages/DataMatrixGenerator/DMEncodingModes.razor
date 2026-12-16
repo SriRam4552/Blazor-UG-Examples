@@ -1,0 +1,15 @@
+@page "/DMEncodingModes"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+
+<!-- Automatic encoding selection -->
+<SfDataMatrixGenerator Width="200" Height="150" Value="Hello123" Encoding="DataMatrixEncoding.Auto">
+</SfDataMatrixGenerator>
+
+<!-- ASCII encoding -->
+<SfDataMatrixGenerator Width="200" Height="150" Value="PRODUCT" Encoding="DataMatrixEncoding.ASCII">
+</SfDataMatrixGenerator>
+
+<!-- Numeric encoding -->
+<SfDataMatrixGenerator Width="200" Height="150" Value="1234567890" Encoding="DataMatrixEncoding.ASCIINumeric">
+</SfDataMatrixGenerator>

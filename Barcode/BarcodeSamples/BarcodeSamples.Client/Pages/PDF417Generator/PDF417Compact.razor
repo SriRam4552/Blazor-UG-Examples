@@ -1,0 +1,9 @@
+@page "/PDF417Compact"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+
+<SfPdf417Generator Width="400px" Height="220px"
+                   Type="Pdf417Type.Compact"
+                   Value="PKG-20261209-004582">
+    <Pdf417DisplayText Visibility="true" Text="Package ID"></Pdf417DisplayText>
+</SfPdf417Generator>

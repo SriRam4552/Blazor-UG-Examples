@@ -1,0 +1,36 @@
+@page "/PDF417UpdateProperties"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+
+@using Syncfusion.Blazor.Inputs
+@using Syncfusion.Blazor.DropDowns
+
+<div style="margin: 20px;">
+    <div style="margin-bottom: 10px;">
+        <label>Value: </label>
+        <SfTextBox @bind-Value="@BarcodeValue" Placeholder="Enter data"></SfTextBox>
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label>Type: </label>
+        <SfDropDownList TValue="Pdf417Type" TItem="Pdf417Type" @bind-Value="@BarcodeType" DataSource="@Types"></SfDropDownList>
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label>Foreground Color: </label>
+        <input type="color" @bind="@ForeColor" />
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label>Width (px): </label>
+        <SfSlider @bind-Value="@BarcodeWidth" Min="200" Max="600" Step="10"></SfSlider>
+    </div>
+</div>
+
+<SfPdf417Generator Width="@($"{BarcodeWidth}px")" Height="200px" Type="@BarcodeType" Value="@BarcodeValue" ForeColor="@ForeColor"></SfPdf417Generator>
+
+@code
+{
+    private string BarcodeValue = "SYNCFUSION";
+    private string ForeColor = "black";
+    private int BarcodeWidth = 400;
+    private Pdf417Type BarcodeType = Pdf417Type.Standard;
+    private Pdf417Type[] Types = { Pdf417Type.Standard, Pdf417Type.Compact, Pdf417Type.Micro };
+}

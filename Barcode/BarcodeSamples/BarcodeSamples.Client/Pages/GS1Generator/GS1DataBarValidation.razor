@@ -1,0 +1,14 @@
+@page "/GS1DataBarValidation"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+
+<SfBarcodeGenerator Width="300px" Height="150px" Type="@BarcodeType.GS1Code128" Value="(01)12345678901234" OnValidationFailed="@OnValidationFailed"></SfBarcodeGenerator>
+
+@code
+{
+    public void OnValidationFailed(ValidationFailedEventArgs args)
+    {
+        // Handle validation errors
+        Console.WriteLine($"Barcode validation error: {args.Message}");
+    }
+}

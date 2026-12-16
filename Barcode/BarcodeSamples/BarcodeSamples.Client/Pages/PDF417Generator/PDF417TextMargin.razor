@@ -1,0 +1,9 @@
+@page "/PDF417TextMargin"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+
+<SfPdf417Generator Width="400px" Height="220px" Value="SYNCFUSION">
+    <Pdf417DisplayText Visibility="true" Text="Shipping Label">
+        <Pdf417TextMargin Left="0" Top="10" Right="0" Bottom="10"></Pdf417TextMargin>
+    </Pdf417DisplayText>
+</SfPdf417Generator>

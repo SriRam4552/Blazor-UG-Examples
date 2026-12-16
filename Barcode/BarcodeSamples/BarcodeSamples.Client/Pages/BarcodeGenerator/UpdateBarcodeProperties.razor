@@ -1,0 +1,58 @@
+@page "/UpdateBarcodeProperties"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+@using Syncfusion.Blazor.Inputs
+
+<div style="margin: 20px;">
+    <div style="margin-bottom: 10px;">
+        <label>Barcode Value: </label>
+        <SfTextBox @bind-Value="@BarcodeValue" Placeholder="Enter barcode value"></SfTextBox>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Foreground Color: </label>
+        <input type="color" @bind="@ForeColor" />
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Background Color: </label>
+        <input type="color" @bind="@BackgroundColor" />
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Width (px): </label>
+        <SfNumericTextBox @bind-Value="@BarWidth" Min="100" Max="500" Step="10"></SfNumericTextBox>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Height (px): </label>
+        <SfNumericTextBox @bind-Value="@BarHeight" Min="100" Max="300" Step="10"></SfNumericTextBox>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Display Text: </label>
+        <SfTextBox @bind-Value="@DisplayTextValue" Placeholder="Enter display text"></SfTextBox>
+    </div>
+</div>
+
+<!-- Barcode that updates in real-time as properties change -->
+<div style="margin-top: 30px; padding: 20px; border: 1px solid #ccc;">
+    <SfBarcodeGenerator Width="@($"{BarWidth}px")" 
+                        Height="@($"{BarHeight}px")" 
+                        Type="@BarcodeType.Code128" 
+                        Value="@BarcodeValue"
+                        ForeColor="@ForeColor"
+                        BackgroundColor="@BackgroundColor">
+        <BarcodeGeneratorDisplayText Text="@DisplayTextValue" Visibility="@(!string.IsNullOrEmpty(DisplayTextValue))"></BarcodeGeneratorDisplayText>
+    </SfBarcodeGenerator>
+</div>
+
+@code
+{
+    private string BarcodeValue = "SYNCFUSION";
+    private string ForeColor = "black";
+    private string BackgroundColor = "white";
+    private double BarWidth = 300;
+    private double BarHeight = 150;
+    private string DisplayTextValue = "Product Code";
+}

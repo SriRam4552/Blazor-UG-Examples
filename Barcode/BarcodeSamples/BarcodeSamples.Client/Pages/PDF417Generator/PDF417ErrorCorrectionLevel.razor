@@ -1,0 +1,10 @@
+@page "/PDF417ErrorCorrectionLevel"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+
+<SfPdf417Generator Width="400px"
+                   Height="200px"
+                   ErrorCorrectionLevel="Pdf417ErrorCorrectionLevel.Level5"
+                   Value="EMPLOYEE-ID:10245|NAME:JOHN SMITH|DEPT:FINANCE">
+    <Pdf417DisplayText Visibility="true" Text="Employee Record"></Pdf417DisplayText>
+</SfPdf417Generator>

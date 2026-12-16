@@ -1,0 +1,13 @@
+@page "/PDF417Macro"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+
+<SfPdf417Generator Type="Pdf417Type.Standard"
+                   Width="400px"
+                   Height="420px"
+                   Value="Quarterly financial report archived across multiple PDF417 symbols for reliable storage and retrieval.">
+    <Pdf417MacroSettings FileName="FIN_REPORT_Q4_2026" IsLastSegment="false" />
+    <Pdf417MacroSettings FileName="FIN_REPORT_Q4_2026" IsLastSegment="false" />
+    <Pdf417MacroSettings FileName="FIN_REPORT_Q4_2026" IsLastSegment="true" />
+    <Pdf417DisplayText Visibility="true" Text="Financial Report Archive"></Pdf417DisplayText>
+</SfPdf417Generator>

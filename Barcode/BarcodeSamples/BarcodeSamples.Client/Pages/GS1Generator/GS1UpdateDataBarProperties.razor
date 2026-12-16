@@ -1,0 +1,69 @@
+@page "/GS1UpdateDataBarProperties"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+@using Syncfusion.Blazor.Inputs
+@using Syncfusion.Blazor.DropDowns
+
+<div style="margin: 20px;">
+    <div style="margin-bottom: 10px;">
+        <label>Barcode Type: </label>
+        <SfDropDownList TValue="BarcodeType" TItem="BarcodeType" DataSource="@GS1BarcodeTypes" @bind-Value="@SelectedBarcodeType">
+        </SfDropDownList>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>GS1 Value: </label>
+        <SfTextBox @bind-Value="@GS1Value" Placeholder="Enter GS1 data"></SfTextBox>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Foreground Color: </label>
+        <input type="color" @bind="@ForeColor" />
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Background Color: </label>
+        <input type="color" @bind="@BackgroundColor" />
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Width (px): </label>
+        <SfSlider @bind-Value="@BarcodeWidth" Min="150" Max="400" Step="10"></SfSlider>
+        <span>@BarcodeWidth px</span>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Height (px): </label>
+        <SfSlider @bind-Value="@BarcodeHeight" Min="100" Max="250" Step="10"></SfSlider>
+        <span>@BarcodeHeight px</span>
+    </div>
+    
+    <div style="margin-bottom: 10px;">
+        <label>Display Text: </label>
+        <SfTextBox @bind-Value="@DisplayTextValue" Placeholder="Enter display text"></SfTextBox>
+    </div>
+</div>
+
+<!-- GS1 Barcode that updates in real-time as properties change -->
+<div style="margin-top: 30px; padding: 20px; border: 1px solid #ccc;">
+    <SfBarcodeGenerator Type="@SelectedBarcodeType" 
+                        Width="@($"{BarcodeWidth}px")" 
+                        Height="@($"{BarcodeHeight}px")" 
+                        Value="@GS1Value"
+                        ForeColor="@ForeColor"
+                        BackgroundColor="@BackgroundColor">
+        <BarcodeGeneratorDisplayText Text="@DisplayTextValue" Visibility="@(!string.IsNullOrEmpty(DisplayTextValue))"></BarcodeGeneratorDisplayText>
+    </SfBarcodeGenerator>
+</div>
+
+@code
+{
+    private string GS1Value = "(01)09506000134352";
+    private string ForeColor = "black";
+    private string BackgroundColor = "white";
+    private int BarcodeWidth = 300;
+    private int BarcodeHeight = 150;
+    private string DisplayTextValue = "GS1 Barcode";
+    private BarcodeType SelectedBarcodeType = BarcodeType.GS1Code128;
+    private List<BarcodeType> GS1BarcodeTypes = new() { BarcodeType.GS1Code128, BarcodeType.ITF14, BarcodeType.GS1DataBarOmnidirectional, BarcodeType.GS1DataBarStacked };
+}

@@ -1,0 +1,21 @@
+@page "/DotCodeValidationErrors"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+
+<!-- GS1-enabled DotCode for pharmaceutical use -->
+<SfDotCodeGenerator Width="250" Height="200" 
+                    Value="(01)12345678901234(10)BATCH2024(17)251231" 
+                    EnableGS1="true"
+                    OnValidationFailed="@OnValidationFailed"></SfDotCodeGenerator>
+
+@code
+{
+    public void OnValidationFailed(ValidationFailedEventArgs args)
+    {
+        // GS1-specific validation errors:
+        // - Unsupported Application Identifier '(99)' - not in GS1 standards
+        // - Invalid data length for AI (01) - must be 14 digits
+        // - Duplicate AI (10) - each AI can appear only once
+        Console.WriteLine($"GS1 DotCode validation error: {args.Message}");
+    }
+}

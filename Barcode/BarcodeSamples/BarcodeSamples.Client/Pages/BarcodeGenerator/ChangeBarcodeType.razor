@@ -1,0 +1,44 @@
+@page "/ChangeBarcodeType"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+@using Syncfusion.Blazor.DropDowns
+
+<div style="margin: 20px;">
+    <label>Select Barcode Type: </label>
+    <SfDropDownList TValue="string" TItem="BarcodeTypeItem" DataSource="@BarcodeTypeItems" @bind-Value="@SelectedBarcodeType">
+        <DropDownListFieldSettings Text="Text" Value="Value"></DropDownListFieldSettings>
+    </SfDropDownList>
+</div>
+
+<SfBarcodeGenerator Width="300px"
+                    Height="150px"
+                    Type="@SelectedBarcodeTypeEnum"
+                    Value="@BarcodeValue">
+    <BarcodeGeneratorDisplayText Text="Dynamic Type Change"></BarcodeGeneratorDisplayText>
+</SfBarcodeGenerator>
+
+@code
+{
+    private string SelectedBarcodeType = "Code128";
+    private BarcodeType SelectedBarcodeTypeEnum
+    {
+        get => Enum.Parse<BarcodeType>(SelectedBarcodeType);
+    }
+    private string BarcodeValue = "31117013206375";
+    private List<BarcodeTypeItem> BarcodeTypeItems = new()
+    {
+        new BarcodeTypeItem { Text = "Code128", Value = "Code128" },
+        new BarcodeTypeItem { Text = "Code39", Value = "Code39" },
+        new BarcodeTypeItem { Text = "Code39 Extended", Value = "Code39Extension" },
+        new BarcodeTypeItem { Text = "Code11", Value = "Code11" },
+        new BarcodeTypeItem { Text = "Codabar", Value = "Codabar" },
+        new BarcodeTypeItem { Text = "Code32", Value = "Code32" },
+        new BarcodeTypeItem { Text = "Code93", Value = "Code93" }
+    };
+
+    public class BarcodeTypeItem
+    {
+        public string Text { get; set; }
+        public string Value { get; set; }
+    }
+}

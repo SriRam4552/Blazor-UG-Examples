@@ -1,0 +1,12 @@
+@page "/AztecErrorCorrectionBehavior"
+
+@using Syncfusion.Blazor.BarcodeGenerator
+
+<!-- Default error correction (23%) -->
+<SfAztecGenerator Width="200px" Height="200px" Value="AZTEC-TICKET-2026"></SfAztecGenerator>
+
+<!-- Low error correction for maximum data capacity -->
+<SfAztecGenerator Width="200px" Height="200px" Value="AZTEC-HIGH-CAPACITY-DATA" ErrorCorrectionPercentage="10"></SfAztecGenerator>
+
+<!-- High error correction for damage resistance -->
+<SfAztecGenerator Width="200px" Height="200px" Value="AZTEC-TICKET-2026" ErrorCorrectionPercentage="50"></SfAztecGenerator>
