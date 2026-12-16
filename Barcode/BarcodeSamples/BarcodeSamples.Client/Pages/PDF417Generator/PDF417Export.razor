@@ -10,8 +10,8 @@
 {
     SfPdf417Generator Pdf417;
 
-    private async Task ExportImage()
+    private void ExportImage()
     {
-        await Pdf417.Export("PDF417", BarcodeExportType.PNG);
+        Pdf417.Export("PDF417", BarcodeExportType.PNG);
     }
 }
